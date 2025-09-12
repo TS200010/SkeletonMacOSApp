@@ -58,9 +58,10 @@ struct SettingsView: View {
                         .tag(section)
                 }
                 .listStyle(SidebarListStyle())
-                Button("Close") {
+                Button("OK") {
                     dismiss()
                 }
+                .buttonStyle(.borderedProminent)
                 Spacer()
             }
             .frame(minWidth: 150)
