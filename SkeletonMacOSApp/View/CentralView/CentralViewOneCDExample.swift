@@ -1,15 +1,13 @@
 //
-//  ContentView.swift
-//  SkeletonMacOSApp
+//  CentralViewOneCDExample.swift
+// From SkeletonMacOSApp
 //
 //  Created by Anthony Stanners on 10/09/2025.
 //
 
 import SwiftUI
-import CoreData
-import ItMkLibrary
 
-struct ContentView: View {
+struct CentralViewOneCDExample: View {
     
     @Environment(\.managedObjectContext) private var viewContext
 
@@ -17,9 +15,9 @@ struct ContentView: View {
         sortDescriptors: [NSSortDescriptor(keyPath: \Item.timestamp, ascending: true)],
         animation: .default)
     private var items: FetchedResults<Item>
-
+    
     var body: some View {
-        NavigationView {
+        NavigationStack {
             List {
                 ForEach(items) { item in
                     NavigationLink {
@@ -40,7 +38,7 @@ struct ContentView: View {
             Text("Select an item")
         }
     }
-
+    
     private func addItem() {
         withAnimation {
             let newItem = Item(context: viewContext)
@@ -80,6 +78,3 @@ private let itemFormatter: DateFormatter = {
     return formatter
 }()
 
-#Preview {
-    ContentView().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
-}
